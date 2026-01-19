@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voicebandit"
+version = "1.0.0"
+description = "Multi-agent bandit algorithms prioritizing equal decision-making influence over pure outcome optimization"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Yash Sharma", email = "connnect@yashsharma.ai"}
+]
+keywords = [
+    "multi-armed-bandit",
+    "multi-agent-systems",
+    "fairness",
+    "procedural-fairness",
+    "reinforcement-learning",
+    "game-theory",
+    "decision-making",
+    "nash-welfare",
+    "cooperative-games",
+    "algorithmic-fairness"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics"
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "cvxpy>=1.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+viz = [
+    "matplotlib>=3.8.0",
+]
+all = [
+    "voicebandit[dev,viz]",
+]
+
+[project.urls]
+Homepage = "https://github.com/yashsharma/VoiceBandit"
+Documentation = "https://github.com/yashsharma/VoiceBandit#readme"
+Repository = "https://github.com/yashsharma/VoiceBandit"
+Issues = "https://github.com/yashsharma/VoiceBandit/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["voicebandit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["voicebandit"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
